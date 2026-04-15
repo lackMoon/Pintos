@@ -407,20 +407,6 @@ run_interactive(void)
   }
 }
 
-static void
-run_command(char **argv)
-{
-  const char *task = argv[1];
-
-  printf("Executing '%s':\n", task);
-#ifdef USERPROG
-  process_wait(process_execute(task));
-#else
-  run_test(task);
-#endif
-  printf("Execution of '%s' complete.\n", task);
-}
-
 /** Prints a kernel command line help message and powers off the
    machine. */
 static void
